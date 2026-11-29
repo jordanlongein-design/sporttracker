@@ -269,8 +269,27 @@ repairMonday09NovemberOnly();
 repairWednesday11NovemberOnly();
 repairMonday23NovemberOnly();
 repairWednesday25NovemberOnly();
+repairNovember27And29Only();
 
 
+
+function repairNovember27And29Only(){
+ if(!state)return;
+ for(const k of ["2026-11-27","2026-11-29"]){
+  const saved=state.sessions&&state.sessions[k];
+  const locked=state.lockedSessions&&state.lockedSessions[k];
+  const generated=state.generated&&state.generated[k];
+  // Patch existing copies independently so unrelated exercises are preserved.
+  for(const p of [locked,generated,saved&&saved.program]){
+   if(p&&p.exercises)applyJordanTargetsJuneWeek(k,p);
+  }
+  if(!generated&&saved&&saved.program){
+   if(!state.generated)state.generated={};
+   state.generated[k]=clone(saved.program);
+  }
+ }
+ saveState();
+}
 
 function repairMonday23NovemberOnly(){
  if(!state)return;
@@ -1290,7 +1309,20 @@ function applyJordanTargetsJuneWeek(k,p){
   "Oiseau assis prise neutre":[[15,15.5],[15,15.5],[15,15.5]],
   "Rowing prise large":[[12,40],[12,40],[12,40]]
  },
- "2026-11-25":{"Développé couché incliné (Smith machine)": [[5, 28.75], [7, 27.5], [9, 26.5]], "Tirage poulie haute": [[4, 48], [6, 47], [8, 46]], "Ecarté poulie vis-à-vis": [[14, 14.5], [14, 14.5], [14, 14.5]], "Curl incliné haltères": [[14, 14], [14, 14], [14, 14]], "Elévations latérales (poulie)": [[18, 5], [18, 5], [18, 5]], "Extension triceps (overhead)": [[13, 16], [13, 16], [13, 16]]}
+ "2026-11-25":{"Développé couché incliné (Smith machine)": [[5, 28.75], [7, 27.5], [9, 26.5]], "Tirage poulie haute": [[4, 48], [6, 47], [8, 46]], "Ecarté poulie vis-à-vis": [[14, 14.5], [14, 14.5], [14, 14.5]], "Curl incliné haltères": [[14, 14], [14, 14], [14, 14]], "Elévations latérales (poulie)": [[18, 5], [18, 5], [18, 5]], "Extension triceps (overhead)": [[13, 16], [13, 16], [13, 16]]},
+ "2026-11-27":{
+  "Tirage horizontal (dos)":[[4,48],[6,47],[8,46]],
+  "Extension triceps coude en bas (triceps)":[[13,17],[13,17],[13,17]],
+  "Pull-over poulie barre":[[14,24],[14,24],[14,24]]
+ },
+ "2026-11-29":{
+  "Presse":[[8,41.5],[8,41.5],[8,41.5]],
+  "Romanian dead lift (Barre guidée)":[[12,30],[12,30],[12,30]],
+  "Leg extension":[[12,60],[12,60],[12,60]],
+  "Leg curl allongé":[[11,12.5],[11,12.5],[11,12.5]],
+  "Extensions mollets (Barre guidée)":[[15,58.5],[11,58.5],[9,58.5]],
+  "Belt squat":[[6,42.5],[8,42.5],[10,42.5]]
+ }
  };
  if(!map[k]) return p;
  Object.keys(map[k]).forEach(function(n){
@@ -1510,11 +1542,11 @@ function copyExport(){navigator.clipboard.writeText(exportText.textContent||"");
 function setAutoSync(v){localStorage.setItem("st_auto_sync",v?"1":"0");}
 async function syncSheets(){generateExport(); syncStatus.textContent="Synchronisation..."; try{await fetch(GOOGLE_SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({source:"SportTracker Mobile V13.5 sleep",exported_at:new Date().toISOString(),state,export_text:(typeof exportText!=="undefined"?exportText.textContent:"")})}); syncStatus.textContent="Sync envoyée. Vérifie Google Sheets.";}catch(e){syncStatus.textContent="Erreur : "+e.message;}}
 
-if("serviceWorker" in navigator){navigator.serviceWorker.register("./service-worker.js?v=20261125v153");}
+if("serviceWorker" in navigator){navigator.serviceWorker.register("./service-worker.js?v=20261129v154");}
 weightDate.value=iso(new Date()); stepsDate.value=iso(new Date()); autoSync.checked=localStorage.getItem("st_auto_sync")==="1";
 renderSession(); renderMeasures();
 </script>
 
-<!-- build: 20261125v153-dc-incline-only -->
+<!-- build: 20261129v154-27-29-novembre -->
 </body>
 </html>
