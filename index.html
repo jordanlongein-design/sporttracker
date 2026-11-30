@@ -270,8 +270,25 @@ repairWednesday11NovemberOnly();
 repairMonday23NovemberOnly();
 repairWednesday25NovemberOnly();
 repairNovember27And29Only();
+repairMonday30NovemberOnly();
 
 
+
+function repairMonday30NovemberOnly(){
+ if(!state)return;
+ const k="2026-11-30";
+ const saved=state.sessions&&state.sessions[k];
+ const locked=state.lockedSessions&&state.lockedSessions[k];
+ const generated=state.generated&&state.generated[k];
+ for(const p of [locked,generated,saved&&saved.program]){
+  if(p&&p.exercises)applyJordanTargetsJuneWeek(k,p);
+ }
+ if(!generated&&saved&&saved.program){
+  if(!state.generated)state.generated={};
+  state.generated[k]=clone(saved.program);
+ }
+ saveState();
+}
 
 function repairNovember27And29Only(){
  if(!state)return;
@@ -1322,6 +1339,13 @@ function applyJordanTargetsJuneWeek(k,p){
   "Leg curl allongé":[[11,12.5],[11,12.5],[11,12.5]],
   "Extensions mollets (Barre guidée)":[[15,58.5],[11,58.5],[9,58.5]],
   "Belt squat":[[6,42.5],[8,42.5],[10,42.5]]
+ },
+ "2026-11-30":{
+  "Overhead press (machine)":[[6,38.5],[8,36.5],[10,35]],
+  "Développé couché (Smith machine)":[[5,30],[7,28.5],[9,27.5]],
+  "Curl prise marteau (cycle amplitude 1)":[[13,9.5],[13,9.5],[13,9.5]],
+  "Oiseau assis prise neutre":[[10,16],[10,16],[10,16]],
+  "Rowing prise large":[[13,40],[13,40],[13,40]]
  }
  };
  if(!map[k]) return p;
@@ -1542,11 +1566,11 @@ function copyExport(){navigator.clipboard.writeText(exportText.textContent||"");
 function setAutoSync(v){localStorage.setItem("st_auto_sync",v?"1":"0");}
 async function syncSheets(){generateExport(); syncStatus.textContent="Synchronisation..."; try{await fetch(GOOGLE_SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({source:"SportTracker Mobile V13.5 sleep",exported_at:new Date().toISOString(),state,export_text:(typeof exportText!=="undefined"?exportText.textContent:"")})}); syncStatus.textContent="Sync envoyée. Vérifie Google Sheets.";}catch(e){syncStatus.textContent="Erreur : "+e.message;}}
 
-if("serviceWorker" in navigator){navigator.serviceWorker.register("./service-worker.js?v=20261129v154");}
+if("serviceWorker" in navigator){navigator.serviceWorker.register("./service-worker.js?v=20261130v155");}
 weightDate.value=iso(new Date()); stepsDate.value=iso(new Date()); autoSync.checked=localStorage.getItem("st_auto_sync")==="1";
 renderSession(); renderMeasures();
 </script>
 
-<!-- build: 20261129v154-27-29-novembre -->
+<!-- build: 20261130v155-30-novembre -->
 </body>
 </html>
