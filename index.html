@@ -271,8 +271,25 @@ repairMonday23NovemberOnly();
 repairWednesday25NovemberOnly();
 repairNovember27And29Only();
 repairMonday30NovemberOnly();
+repairFriday04DecemberOnly();
 
 
+
+function repairFriday04DecemberOnly(){
+ if(!state)return;
+ const k="2026-12-04";
+ const saved=state.sessions&&state.sessions[k];
+ const locked=state.lockedSessions&&state.lockedSessions[k];
+ const generated=state.generated&&state.generated[k];
+ for(const p of [locked,generated,saved&&saved.program]){
+  if(p&&p.exercises)applyJordanTargetsJuneWeek(k,p);
+ }
+ if(!generated&&saved&&saved.program){
+  if(!state.generated)state.generated={};
+  state.generated[k]=clone(saved.program);
+ }
+ saveState();
+}
 
 function repairMonday30NovemberOnly(){
  if(!state)return;
@@ -1346,6 +1363,9 @@ function applyJordanTargetsJuneWeek(k,p){
   "Curl prise marteau (cycle amplitude 1)":[[13,9.5],[13,9.5],[13,9.5]],
   "Oiseau assis prise neutre":[[10,16],[10,16],[10,16]],
   "Rowing prise large":[[13,40],[13,40],[13,40]]
+ },
+ "2026-12-04":{
+  "Tirage horizontal (dos)":[[5,48],[7,47],[9,46]]
  }
  };
  if(!map[k]) return p;
@@ -1566,11 +1586,11 @@ function copyExport(){navigator.clipboard.writeText(exportText.textContent||"");
 function setAutoSync(v){localStorage.setItem("st_auto_sync",v?"1":"0");}
 async function syncSheets(){generateExport(); syncStatus.textContent="Synchronisation..."; try{await fetch(GOOGLE_SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({source:"SportTracker Mobile V13.5 sleep",exported_at:new Date().toISOString(),state,export_text:(typeof exportText!=="undefined"?exportText.textContent:"")})}); syncStatus.textContent="Sync envoyée. Vérifie Google Sheets.";}catch(e){syncStatus.textContent="Erreur : "+e.message;}}
 
-if("serviceWorker" in navigator){navigator.serviceWorker.register("./service-worker.js?v=20261130v155");}
+if("serviceWorker" in navigator){navigator.serviceWorker.register("./service-worker.js?v=20261204v156");}
 weightDate.value=iso(new Date()); stepsDate.value=iso(new Date()); autoSync.checked=localStorage.getItem("st_auto_sync")==="1";
 renderSession(); renderMeasures();
 </script>
 
-<!-- build: 20261130v155-30-novembre -->
+<!-- build: 20261204v156-04-decembre -->
 </body>
 </html>
