@@ -272,8 +272,25 @@ repairWednesday25NovemberOnly();
 repairNovember27And29Only();
 repairMonday30NovemberOnly();
 repairFriday04DecemberOnly();
+repairSunday06DecemberOnly();
 
 
+
+function repairSunday06DecemberOnly(){
+ if(!state)return;
+ const k="2026-12-06";
+ const saved=state.sessions&&state.sessions[k];
+ const locked=state.lockedSessions&&state.lockedSessions[k];
+ const generated=state.generated&&state.generated[k];
+ for(const p of [locked,generated,saved&&saved.program]){
+  if(p&&p.exercises)applyJordanTargetsJuneWeek(k,p);
+ }
+ if(!generated&&saved&&saved.program){
+  if(!state.generated)state.generated={};
+  state.generated[k]=clone(saved.program);
+ }
+ saveState();
+}
 
 function repairFriday04DecemberOnly(){
  if(!state)return;
@@ -1366,6 +1383,9 @@ function applyJordanTargetsJuneWeek(k,p){
  },
  "2026-12-04":{
   "Tirage horizontal (dos)":[[5,48],[7,47],[9,46]]
+ },
+ "2026-12-06":{
+  "Romanian dead lift (Barre guidée)":[[8,31.5],[8,31.5],[8,31.5]]
  }
  };
  if(!map[k]) return p;
@@ -1586,11 +1606,11 @@ function copyExport(){navigator.clipboard.writeText(exportText.textContent||"");
 function setAutoSync(v){localStorage.setItem("st_auto_sync",v?"1":"0");}
 async function syncSheets(){generateExport(); syncStatus.textContent="Synchronisation..."; try{await fetch(GOOGLE_SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({source:"SportTracker Mobile V13.5 sleep",exported_at:new Date().toISOString(),state,export_text:(typeof exportText!=="undefined"?exportText.textContent:"")})}); syncStatus.textContent="Sync envoyée. Vérifie Google Sheets.";}catch(e){syncStatus.textContent="Erreur : "+e.message;}}
 
-if("serviceWorker" in navigator){navigator.serviceWorker.register("./service-worker.js?v=20261204v156");}
+if("serviceWorker" in navigator){navigator.serviceWorker.register("./service-worker.js?v=20261206v157");}
 weightDate.value=iso(new Date()); stepsDate.value=iso(new Date()); autoSync.checked=localStorage.getItem("st_auto_sync")==="1";
 renderSession(); renderMeasures();
 </script>
 
-<!-- build: 20261204v156-04-decembre -->
+<!-- build: 20261206v157-06-decembre -->
 </body>
 </html>
