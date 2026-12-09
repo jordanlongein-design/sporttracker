@@ -273,8 +273,26 @@ repairNovember27And29Only();
 repairMonday30NovemberOnly();
 repairFriday04DecemberOnly();
 repairSunday06DecemberOnly();
+repairDecember07And09Only();
 
 
+
+function repairDecember07And09Only(){
+ if(!state)return;
+ for(const k of ["2026-12-07","2026-12-09"]){
+  const saved=state.sessions&&state.sessions[k];
+  const locked=state.lockedSessions&&state.lockedSessions[k];
+  const generated=state.generated&&state.generated[k];
+  for(const p of [locked,generated,saved&&saved.program]){
+   if(p&&p.exercises)applyJordanTargetsJuneWeek(k,p);
+  }
+  if(!generated&&saved&&saved.program){
+   if(!state.generated)state.generated={};
+   state.generated[k]=clone(saved.program);
+  }
+ }
+ saveState();
+}
 
 function repairSunday06DecemberOnly(){
  if(!state)return;
@@ -1386,6 +1404,14 @@ function applyJordanTargetsJuneWeek(k,p){
  },
  "2026-12-06":{
   "Romanian dead lift (Barre guidée)":[[8,31.5],[8,31.5],[8,31.5]]
+ },
+ "2026-12-07":{
+  "Overhead press (machine)":[[6,38.5],[8,36.5],[10,35]],
+  "Développé couché (Smith machine)":[[6,30],[8,28.5],[10,27.5]],
+  "Curl prise marteau (cycle amplitude 1)":[[8,10],[8,10],[8,10]]
+ },
+ "2026-12-09":{
+  "Développé couché incliné (Smith machine)":[[4,30],[6,28.5],[8,27.5]]
  }
  };
  if(!map[k]) return p;
@@ -1606,11 +1632,11 @@ function copyExport(){navigator.clipboard.writeText(exportText.textContent||"");
 function setAutoSync(v){localStorage.setItem("st_auto_sync",v?"1":"0");}
 async function syncSheets(){generateExport(); syncStatus.textContent="Synchronisation..."; try{await fetch(GOOGLE_SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({source:"SportTracker Mobile V13.5 sleep",exported_at:new Date().toISOString(),state,export_text:(typeof exportText!=="undefined"?exportText.textContent:"")})}); syncStatus.textContent="Sync envoyée. Vérifie Google Sheets.";}catch(e){syncStatus.textContent="Erreur : "+e.message;}}
 
-if("serviceWorker" in navigator){navigator.serviceWorker.register("./service-worker.js?v=20261206v157");}
+if("serviceWorker" in navigator){navigator.serviceWorker.register("./service-worker.js?v=20261209v158");}
 weightDate.value=iso(new Date()); stepsDate.value=iso(new Date()); autoSync.checked=localStorage.getItem("st_auto_sync")==="1";
 renderSession(); renderMeasures();
 </script>
 
-<!-- build: 20261206v157-06-decembre -->
+<!-- build: 20261209v158-07-09-decembre -->
 </body>
 </html>
