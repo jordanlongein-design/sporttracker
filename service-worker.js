@@ -1,9 +1,9 @@
-const CACHE_NAME = 'sporttracker-mobile-v15-8-07-09-decembre';
+const CACHE_NAME = 'sporttracker-mobile-v15-9-11-decembre';
 
 const ASSETS = [
   './',
   './index.html',
-  './index.html?v=20261209v158',
+  './index.html?v=20261211v159',
   './manifest.json',
   './icon-192.png',
   './icon-512.png'
