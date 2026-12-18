@@ -277,8 +277,25 @@ repairDecember07And09Only();
 repairFriday11DecemberOnly();
 repairMonday14DecemberOnly();
 repairWednesday16DecemberOnly();
+repairFriday18DecemberOnly();
 
 
+
+function repairFriday18DecemberOnly(){
+ if(!state)return;
+ const k="2026-12-18";
+ const saved=state.sessions&&state.sessions[k];
+ const locked=state.lockedSessions&&state.lockedSessions[k];
+ const generated=state.generated&&state.generated[k];
+ for(const p of [locked,generated,saved&&saved.program]){
+  if(p&&p.exercises)applyJordanTargetsJuneWeek(k,p);
+ }
+ if(!generated&&saved&&saved.program){
+  if(!state.generated)state.generated={};
+  state.generated[k]=clone(saved.program);
+ }
+ saveState();
+}
 
 function repairWednesday16DecemberOnly(){
  if(!state)return;
@@ -1476,6 +1493,10 @@ function applyJordanTargetsJuneWeek(k,p){
   "Tirage poulie haute":[[4,49],[6,48],[8,47]],
   "Elévations latérales (poulie)":[[15,5.5],[15,5.5],[15,5.5]],
   "Extension triceps (overhead)":[[12,16.5],[12,16.5],[12,16.5]]
+ },
+ "2026-12-18":{
+  "Tirage horizontal (dos)":[[4,49],[6,48],[8,47]],
+  "Extension triceps coude en bas (triceps)":[[12,17.5],[12,17.5],[12,17.5]]
  }
  };
  if(!map[k]) return p;
@@ -1696,11 +1717,11 @@ function copyExport(){navigator.clipboard.writeText(exportText.textContent||"");
 function setAutoSync(v){localStorage.setItem("st_auto_sync",v?"1":"0");}
 async function syncSheets(){generateExport(); syncStatus.textContent="Synchronisation..."; try{await fetch(GOOGLE_SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({source:"SportTracker Mobile V13.5 sleep",exported_at:new Date().toISOString(),state,export_text:(typeof exportText!=="undefined"?exportText.textContent:"")})}); syncStatus.textContent="Sync envoyée. Vérifie Google Sheets.";}catch(e){syncStatus.textContent="Erreur : "+e.message;}}
 
-if("serviceWorker" in navigator){navigator.serviceWorker.register("./service-worker.js?v=20261216v161");}
+if("serviceWorker" in navigator){navigator.serviceWorker.register("./service-worker.js?v=20261218v162");}
 weightDate.value=iso(new Date()); stepsDate.value=iso(new Date()); autoSync.checked=localStorage.getItem("st_auto_sync")==="1";
 renderSession(); renderMeasures();
 </script>
 
-<!-- build: 20261216v161-16-decembre -->
+<!-- build: 20261218v162-18-decembre -->
 </body>
 </html>
